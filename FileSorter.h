@@ -3,6 +3,9 @@
 #include <vector>
 #include <fstream>
 
+// Глобальный счетчик обновлений кандидата на сортировку (для лабы по АиСД)
+extern long long opCount;
+
 // Разделитель для блоков данных в файле
 const std::string BLOCK_SEP = "--------------------";
 

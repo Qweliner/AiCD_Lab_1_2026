@@ -6,6 +6,8 @@
 
 using namespace std;
 
+long long opCount = 0;
+
 // Проверяет, нет ли в имени файла запрещенных символов (типа < > *)
 bool isValidFilename(const string& filename) {
     if (filename.empty()) return false;
@@ -172,7 +174,6 @@ vector<string> extractValues(const Organization& org, SortCriteria criteria) {
 bool findNextKey(const string& inputFile, SortCriteria criteria, bool isAscending, const string& lastValue, bool isFirstPass, string& outBestValue) {
     ifstream fileIn(inputFile);
     bool found = false;
-
     while (fileIn.peek() != EOF) {
         Organization org = readNext(fileIn);
         if (org.isEmpty) continue;
@@ -185,11 +186,20 @@ bool findNextKey(const string& inputFile, SortCriteria criteria, bool isAscendin
                 if (!found) {
                     outBestValue = value;
                     found = true;
+                    opCount++;
                 }
                 else {
                     // Ищем экстремум среди оставшихся новых значений
-                    if (isAscending && value < outBestValue) outBestValue = value;
-                    if (!isAscending && value > outBestValue) outBestValue = value;
+                    if (isAscending && value < outBestValue)
+                    {
+                        outBestValue = value;
+                        opCount++;
+                    }
+                    if (!isAscending && value > outBestValue)
+                    {
+                        outBestValue = value;
+                        opCount++;
+                    }
                 }
             }
         }
@@ -289,6 +299,11 @@ void performSelectionSort(const string& inputFile, const string& outputFile, Sor
         cout << "."; // Показываем, что программа не зависла
     }
     cout << "\nЗапись сортировки успешно завершена.\n";
+
+    cout << "\n\n===============================================" << endl;
+    cout << " [АиСД] Операций обновления экстремума: " << opCount << endl;
+    cout << "===============================================" << endl;
+    opCount = 0;
 }
 
 // Выводит файл-инструкцию в консоль
